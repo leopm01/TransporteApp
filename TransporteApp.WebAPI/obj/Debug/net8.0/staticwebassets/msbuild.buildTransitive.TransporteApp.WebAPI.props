@@ -1,3 +1,0 @@
-﻿<Project>
-  <Import Project="../buildMultiTargeting/TransporteApp.WebAPI.props" />
-</Project>
