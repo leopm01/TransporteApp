@@ -1,0 +1,15 @@
+/home/nels/TransporteApp/TransporteApp.Infrastructure/bin/Debug/net8.0/TransporteApp.Infrastructure.deps.json
+/home/nels/TransporteApp/TransporteApp.Infrastructure/bin/Debug/net8.0/TransporteApp.Infrastructure.dll
+/home/nels/TransporteApp/TransporteApp.Infrastructure/bin/Debug/net8.0/TransporteApp.Infrastructure.pdb
+/home/nels/TransporteApp/TransporteApp.Infrastructure/bin/Debug/net8.0/TransporteApp.Domain.dll
+/home/nels/TransporteApp/TransporteApp.Infrastructure/bin/Debug/net8.0/TransporteApp.Domain.pdb
+/home/nels/TransporteApp/TransporteApp.Infrastructure/obj/Debug/net8.0/TransporteApp.Infrastructure.csproj.AssemblyReference.cache
+/home/nels/TransporteApp/TransporteApp.Infrastructure/obj/Debug/net8.0/TransporteApp.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+/home/nels/TransporteApp/TransporteApp.Infrastructure/obj/Debug/net8.0/TransporteApp.Infrastructure.AssemblyInfoInputs.cache
+/home/nels/TransporteApp/TransporteApp.Infrastructure/obj/Debug/net8.0/TransporteApp.Infrastructure.AssemblyInfo.cs
+/home/nels/TransporteApp/TransporteApp.Infrastructure/obj/Debug/net8.0/TransporteApp.Infrastructure.csproj.CoreCompileInputs.cache
+/home/nels/TransporteApp/TransporteApp.Infrastructure/obj/Debug/net8.0/TransporteApp.Infrastructure.csproj.CopyComplete
+/home/nels/TransporteApp/TransporteApp.Infrastructure/obj/Debug/net8.0/TransporteApp.Infrastructure.dll
+/home/nels/TransporteApp/TransporteApp.Infrastructure/obj/Debug/net8.0/refint/TransporteApp.Infrastructure.dll
+/home/nels/TransporteApp/TransporteApp.Infrastructure/obj/Debug/net8.0/TransporteApp.Infrastructure.pdb
+/home/nels/TransporteApp/TransporteApp.Infrastructure/obj/Debug/net8.0/ref/TransporteApp.Infrastructure.dll

@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "blQQIAHnNqjv0GBiWFaT/wwE5B8Yia1i0C7qnXLNIfY=",
+  "Source": "TransporteApp.WebAPI",
+  "BasePath": "_content/TransporteApp.WebAPI",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}
