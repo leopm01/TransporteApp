@@ -1,0 +1,56 @@
+<div class="container d-flex justify-content-center align-items-center vh-100">
+
+  <div class="card shadow-lg p-4" style="width: 400px; border-radius: 15px;">
+
+    <div class="text-center mb-4">
+      <h1 class="text-danger">🚌 TransporteApp</h1>
+      <p class="text-muted">
+        Sistema de Monitoreo y Reporte de Fallas
+      </p>
+    </div>
+
+    <form>
+
+      <div class="mb-3">
+        <label class="form-label">Correo electrónico</label>
+
+        <input
+  type="email"
+  class="form-control"
+  placeholder="admin@transporte.com"
+  [(ngModel)]="correo"
+  name="correo"
+>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Contraseña</label>
+
+        <input
+  type="password"
+  class="form-control"
+  placeholder="********"
+  [(ngModel)]="password"
+  name="password"
+>
+      </div>
+
+      <button
+  type="button"
+  class="btn btn-danger w-100"
+  (click)="login()"
+>
+  Ingresar al Sistema
+</button>
+
+    </form>
+
+    <div class="text-center mt-3">
+      <small class="text-muted">
+        © 2026 TransporteApp
+      </small>
+    </div>
+
+  </div>
+
+</div>

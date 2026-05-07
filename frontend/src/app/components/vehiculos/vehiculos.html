@@ -1,0 +1,245 @@
+
+<div class="contenedor">
+
+  <h1 class="titulo">Sistema de Monitoreo de Transporte Público 🚌</h1>
+  <h3 class="subtitulo">Reporte de Fallas e Incidencias</h3>
+  <div id="dashboard" class="row mb-4">
+
+  <div class="col-md-3">
+    <div class="card text-bg-danger shadow">
+      <div class="card-body">
+        <h5 class="card-title">🚨 Reportes</h5>
+        <h2>{{ vehiculos.length }}</h2>
+        <p>Incidencias registradas</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="card text-bg-primary shadow">
+      <div class="card-body">
+        <h5 class="card-title">🚌 Vehículos</h5>
+        <h2>{{ vehiculos.length }}</h2>
+        <p>Vehículos monitoreados</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="card text-bg-warning shadow">
+      <div class="card-body">
+        <h5 class="card-title">🎫 Tickets</h5>
+        <h2>{{ vehiculos.length }}</h2>
+        <p>Tickets activos</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="card text-bg-success shadow">
+      <div class="card-body">
+        <h5 class="card-title">📍 Zonas</h5>
+        <h2>{{ vehiculos.length }}</h2>
+        <p>Zonas monitoreadas</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+  <form class="formulario" (ngSubmit)="guardarVehiculo()">
+    <input type="text" placeholder="Línea o Vehículo" [(ngModel)]="nuevoVehiculo.placa" name="placa">
+    <select
+  [(ngModel)]="nuevoVehiculo.marca"
+  name="marca"
+  class="form-control"
+>
+
+  <option value="">
+    Seleccione una falla
+  </option>
+
+  <option value="Frenos">
+    Frenos
+  </option>
+
+  <option value="Motor">
+    Motor
+  </option>
+
+  <option value="Llantas">
+    Llantas
+  </option>
+
+  <option value="Energía">
+    Energía
+  </option>
+
+  <option value="GPS">
+    GPS
+  </option>
+
+</select>
+    <input type="text" placeholder="Ubicación" [(ngModel)]="nuevoVehiculo.modelo" name="modelo">
+
+    <button class="btn btn-danger" type="submit">
+  {{ modoEdicion ? 'Actualizar Reporte' : 'Registrar Reporte' }}
+</button>
+<button
+  *ngIf="modoEdicion"
+  class="btn btn-secondary ms-2"
+  type="button"
+  (click)="limpiarFormulario()"
+>
+  Cancelar
+</button>
+  </form>
+
+  <p><strong>Total de reportes:</strong> {{ vehiculos.length }}</p>
+
+  <table id="reportes">
+
+  <thead>
+
+    <tr>
+      <th>ID</th>
+      <th>Línea</th>
+      <th>Falla</th>
+      <th>Ubicación</th>
+      <th>Estado</th>
+      <th>Fecha</th>
+      <th>Acciones</th>
+    </tr>
+
+  </thead>
+
+  <tbody>
+
+    @for (v of vehiculos; track v.id || v.Id) {
+
+      <tr>
+
+        <td>{{ v.id || v.Id }}</td>
+
+        <td>{{ v.placa || v.Placa }}</td>
+
+        <td>{{ v.marca || v.Marca }}</td>
+
+        <td>{{ v.modelo || v.Modelo }}</td>
+
+        <td>
+          <td>
+  {{ v.fecha || 'Sin fecha' }}
+</td>
+
+          <span
+  class="badge"
+
+  [ngClass]="{
+
+    'bg-warning text-dark': v.estado === 'Pendiente',
+
+    'bg-primary': v.estado === 'En Proceso',
+
+    'bg-success': v.estado === 'Resuelto'
+
+  }"
+>
+
+  {{ v.estado || 'Pendiente' }}
+
+</span>
+
+        </td>
+
+        <td>
+
+          <button
+            class="btn btn-warning btn-sm me-2"
+            (click)="editarVehiculo(v)"
+          >
+            Editar
+          </button>
+
+          <button
+            class="btn btn-danger btn-sm"
+            (click)="eliminarVehiculo(v.id || v.Id)"
+          >
+            Eliminar
+          </button>
+
+        </td>
+
+      </tr>
+
+    }
+
+  </tbody>
+
+</table>
+
+  <div id="mapa" class="mapa">
+
+  <h2>Mapa de Monitoreo 📍</h2>
+
+ <p>
+  Mapa interactivo para visualizar zonas con reportes activos, ubicación del usuario y puntos críticos del transporte público.
+</p>
+
+  <div id="map"></div>
+
+  <div class="mt-4">
+  <div id="tickets"></div>
+  <h3>Tickets de Seguimiento 🎫</h3>
+  </div>
+
+  <div class="row">
+
+    <div class="col-md-4">
+      <div class="card border-danger shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title text-danger">TK-001</h5>
+          <p><strong>Falla:</strong> Frenos</p>
+          <p><strong>Estado:</strong> Pendiente</p>
+          <span class="badge bg-danger">Alta prioridad</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card border-warning shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title text-warning">TK-002</h5>
+          <p><strong>Falla:</strong> Motor</p>
+          <p><strong>Estado:</strong> En proceso</p>
+          <span class="badge bg-warning text-dark">Media prioridad</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card border-success shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title text-success">TK-003</h5>
+          <p><strong>Falla:</strong> Energía</p>
+          <p><strong>Estado:</strong> Resuelto</p>
+          <span class="badge bg-success">Finalizado</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</div>
+<div class="mt-5">
+
+  <h3>Estadísticas de Fallas 📊</h3>
+
+  <div class="card shadow-sm p-3">
+
+    <canvas id="graficoFallas"></canvas>
+
+  </div>
+
+</div>

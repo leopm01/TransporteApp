@@ -1,0 +1,77 @@
+<div *ngIf="!esLogin" class="d-flex">
+
+  <!-- SIDEBAR -->
+
+  <div
+    class="bg-dark text-white p-3"
+    style="width: 250px; min-height: 100vh;"
+  >
+
+    <h3 class="mb-4">🚌 TransporteApp</h3>
+
+    <ul class="nav flex-column">
+
+      <li class="nav-item mb-2">
+        <a class="nav-link text-white" href="#dashboard">
+          📊 Dashboard
+        </a>
+      </li>
+
+      <li class="nav-item mb-2">
+        <a class="nav-link text-white" href="#reportes">
+          🚨 Reportes
+        </a>
+      </li>
+
+      <li class="nav-item mb-2">
+        <a class="nav-link text-white" href="#tickets">
+          🎫 Tickets
+        </a>
+      </li>
+
+      <li class="nav-item mb-2">
+        <a class="nav-link text-white" href="#mapa">
+          🗺️ Mapa
+        </a>
+      </li>
+
+    </ul>
+    <div class="mb-3">
+
+  <small class="text-light d-block">
+    👤 {{ usuario }}
+  </small>
+
+  <small class="text-warning">
+    🔐 {{ rol }}
+  </small>
+
+</div>
+
+    <hr>
+
+    <button
+      class="btn btn-outline-light w-100"
+      type="button"
+      (click)="logout()"
+    >
+      Cerrar sesión
+    </button>
+
+  </div>
+
+  <!-- CONTENIDO -->
+
+  <div class="flex-grow-1 p-4">
+
+    <router-outlet></router-outlet>
+
+  </div>
+
+</div>
+
+<div *ngIf="esLogin">
+
+  <router-outlet></router-outlet>
+
+</div>
